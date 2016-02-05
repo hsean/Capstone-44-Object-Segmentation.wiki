@@ -8,9 +8,12 @@ Shinsel, Dave      <dave.w.shinsel@intel.com>
 **Faculty Adviser**   
 Perkowski, Marek   <h8mp@pdx.edu>    
 
-**Student Team**   
+**Student Team**
+Bardewa, Saroj       <saroj@pdx.edu>   
 Ferris, Chris        <cjferris@pdx.edu>   
 Hendrickson, Sean    <hsean@pdx.edu>    
-Schiffer, James      <schif3@pdx.edu>    
+Schiffer, James      <schif3@pdx.edu>
+Shi, Yin             <shi.yin2013072@hotmail.com>    
 Whiteside, Matthew   <mwhite2@pdx.edu>    
+
 
