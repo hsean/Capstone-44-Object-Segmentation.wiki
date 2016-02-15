@@ -1,1 +1,1 @@
-### Hope you had a good break.  Happy 2016!
+### We are more than half way through the term.  Hope everyone did well on midterms!  Now we can make some real progress.
