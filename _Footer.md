@@ -1,1 +1,1 @@
-### We are more than half way through the term.  Hope everyone did well on midterms!  Now we can make some real progress.
+### Finals are just around the corner.  Make sure to get plenty of sleep and don't rely too heavily on coffee.
