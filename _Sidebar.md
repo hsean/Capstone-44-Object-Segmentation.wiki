@@ -6,7 +6,7 @@
 * [**Additional Tutorials**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki/Tutorials) 
 
 [**POINT CLOUD LIBRARY**](http://pointclouds.org/)  
-* [**PCL TUTORIALS**](http://pointclouds.org/documentation/tutorials/index.php) 
+[**PCL TUTORIALS**](http://pointclouds.org/documentation/tutorials/index.php) 
 * [**USING PCL IN A PROJECT**](http://pointclouds.org/documentation/tutorials/using_pcl_pcl_config.php#using-pcl-pcl-config) 
 * [**READING POINT CLOUD DATA**](http://pointclouds.org/documentation/tutorials/reading_pcd.php#reading-pcd)  
 * [**WRITING POINT CLOUD DATA**](http://pointclouds.org/documentation/tutorials/writing_pcd.php#writing-pcd)
