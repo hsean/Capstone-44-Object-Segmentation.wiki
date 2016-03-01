@@ -75,3 +75,16 @@ cd ../Redist/Sensor-Bin-Linux-x64-v5.1.2.1/
 chmod +x install.sh 
 sudo ./install.sh 
 ```
+### **Step 04: Compile and  Install PCL** 
+Change to pcl source directory
+```
+cd ~/Documents/pcl 
+mkdir release 
+cd release 
+cmake -DCMAKE_BUILD_TYPE=None -DBUILD_GPU=ON -DBUILD_apps=ON -DBUILD_examples=ON .. 
+make 
+```
+Install PCL 1.8
+```
+sudo make install 
+```
