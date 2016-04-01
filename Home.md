@@ -16,4 +16,5 @@ Schiffer, James      <schif3@pdx.edu>
 Shi, Yin             <shi.yin2013072@hotmail.com>     
 Whiteside, Matthew   <mwhite2@pdx.edu>    
 
-
+**Partner Team**
+[Capstone 45: Arm Kinematics Team](https://github.com/casimirsowinski/robo_hand_01)
