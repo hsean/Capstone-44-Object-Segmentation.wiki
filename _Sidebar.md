@@ -1,5 +1,6 @@
 [**HOME**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki)
 
+[**TASKLIST**](https://github.com/hsean/Capstone-44-Object-Segmentation/blob/master/Documents/tasklist.txt)  
 **GUIDES** 
 * [**PCL 1.7.2: Ubuntu 14.04**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki/PCL-1.7.2:-Ubuntu-14.04-Installation-Guide)  
 * [**PCL 1.8: Ubuntu 14.04**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki/PCL-1.8:-Ubuntu-14.04-Installation-Guide)    
