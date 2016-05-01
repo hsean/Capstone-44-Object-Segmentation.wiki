@@ -1,7 +1,6 @@
 ### Problem Description
 
-The servos and motors that control the arm and hand of an object often does not move to exactly where it is supposed to go. If the hand position could be found in a scene its location could be used to correct the error. Some include cameras or expensive feedback sensors on their hands to aid in correction. There is no shortage of robots that simply use incredibly expensive but precise servos. Many robots that cannot afford these components possess some easily recognizable patterns or colours on their hands to aid in segmentation using 2D methods. However, this method requires that special code be written for each unique hand.   
-
+The servos and motors that control the arm and hand of an object often does not move to exactly where it is supposed to go. If the hand position could be found in a scene its location could be used to correct the error. Some include cameras or expensive feedback sensors on their hands to aid in correction. There is no shortage of robots that simply use incredibly expensive but precise servos. Many robots that cannot afford these components possess some easily recognizable patterns or colors on their hands to aid in segmentation using 2D methods. However, this method requires that special code be written for each unique hand.   
 
 ### Possible Solution
 Yet there is a possibility of using a 3D point cloud approach to provide visual feedback of the arm's location.
@@ -27,7 +26,7 @@ In order to use our hand recognition package you must have a 3D Model of your ha
 
 Recommended software: 
 * [Realsense R200 SDK 3D Scanner](https://software.intel.com/en-us/blogs/2015/03/24/intel-realsense-3d-scanning-scan-then-convert-obj-to-ply-for-blender-unity?language=en) This obviously only works for the Intel Realsense cameras. 
-* [PCL In-hand scanner for small objects](http://pointclouds.org/documentation/tutorials/in_hand_scanner.php) Compatible with OpenNI cameras only as of April 2016. Attempts to make it work with any depth sense camera have been attempted (see [ROS In-hand Scanner](http://www.ros.org/news/2016/02/announcement-of-ros-in-hand-scanner.html), however the author was unable to get it to work with a Realsense R200 camera with PCL 1.8 RC2. Trying it with a newer build of PCL may be worthwhile, since it was not included in the build of PCL 1.8 RC2. 
+* [PCL In-hand scanner for small objects](http://pointclouds.org/documentation/tutorials/in_hand_scanner.php) Compatible with OpenNI cameras only as of April 2016. Attempts to make it work with any depth sense camera have been attempted (see [ROS In-hand Scanner](http://www.ros.org/news/2016/02/announcement-of-ros-in-hand-scanner.html), however James Schiffer was unable to get it to work with a Realsense R200 camera with PCL 1.8 RC2. Trying it with a newer build of PCL may be worthwhile, since it was not included in the build of PCL 1.8 RC2. 
 
 Not recommended software: 
 * [Kscan3D](http://www.kscan3d.com/) Very painful scan process. Seems like there is no shortage of newer and better designed software available for this application. 
@@ -48,7 +47,7 @@ To do this, first convert the .ply file to a .pcd file using the following comma
 
 Then build and run the 3D object training software provided (still in development) with the path to the 3D scan hand .pcd File. The resulting descriptor files will be put into a folder inside the build directory. 
 
-To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the hand from each vertex of the sphere. For 42 different views, a [Clustered Viewpoint Feature Histogram (CVFH) and Camera Roll Histogram  (CRH)](http://pointclouds.org/news/2011/08/04/cvfh/) are generated and saved to a folder inside of the program's build folder.
+To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the hand from each vertex of the sphere. For 42 different views, descriptors are generated and saved to a folder inside of the program's build folder.
 
 The path to this build folder must be passed to the ROS package that preforms the detection of the hand on launch. 
 
@@ -70,7 +69,12 @@ Therefore, we need to choose a descriptor that is optimized for handling missing
 
 Local descriptors look promising because they focus on single points, and therefore will work well with occlusions (partial / missing points) and completely ignore additional points. However, many local descriptors like PFH or FPFH require normals to be calculated for the entire scene.   
 
-Choosing CVFH as the descriptor was 
+There are some global descriptors capable of dealing with occlusion, for example the [Clustered Viewpoint Feature Histogram (CVFH) and Camera Roll Histogram (CRH)](http://pointclouds.org/news/2011/08/04/cvfh/). Using global descriptors are also stated to be faster than using local descriptors[3], so our real-time performance requirement may force our hand in this decision. 
+
+When comparing global vs local descriptors for object recognition, Willow Garage made the following statement:
+
+> Finally, we would like to mention that a direct, fair, and accurate comparison between global and local features/pipelines is difficult due to their different characteristics and assumptions. However, it is clear that in scenarios where segmentation becomes challenging or occluded objects need to be recognized, global features should be
+avoided. Conversely, in controlled environments where speed becomes an important factor, global features might represent a good choice. [3]
 
 Sources:
 
