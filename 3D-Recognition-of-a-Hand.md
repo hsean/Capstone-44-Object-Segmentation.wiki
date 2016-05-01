@@ -1,8 +1,8 @@
-### Problem Description
+## Problem Description
 
 The servos and motors that control the arm and hand of an object often does not move to exactly where it is supposed to go. If the hand position could be found in a scene its location could be used to correct the error. Some include cameras or expensive feedback sensors on their hands to aid in correction. There is no shortage of robots that simply use incredibly expensive but precise servos. Many robots that cannot afford these components possess some easily recognizable patterns or colors on their hands to aid in segmentation using 2D methods. However, this method requires that special code be written for each unique hand.   
 
-### Possible Solution
+## Possible Solution
 Yet there is a possibility of using a 3D point cloud approach to provide visual feedback of the arm's location.
 *  Preforming 3D model scans of objects has become easy enough that a CAD model of a hand can be obtained in less than minute with a proper scan environment. 
 * This 3D CAD model can then be used to generate a database of point cloud models of the object from different perspectives. 
@@ -11,13 +11,13 @@ Yet there is a possibility of using a 3D point cloud approach to provide visual 
 
 This means it might be possible to segment an arm out of a point cloud scene and recognize it in real time. 
 
-### Assumptions
+## Assumptions
 So far, this is only to be considered a viable solution only under the following circumstances:
 * The hand to segment will stay in a rigid position throughout the alignment process. (AKA, the hand will not change shape to something outside of the database during the tracking process)
 * The hand to segment can be seen using depth cameras well. That is, is it not black, transparent, or reflective. Some robot hands may have to painstakingly painted to a matte non-black surface to be seen by depth sense cameras. 
 * The hand to segment will only be tracked when it can be segmented out. For example, if using prism based object segmentation, the hand must be over the segmented plane within a certain distance (the height of the prism). 
 
-### Generating a 3D CAD Model (.ply) of a hand.
+## Generating a 3D CAD Model (.ply) of a hand.
 
 In order to use our hand recognition package you must have a 3D Model of your hand. Beyond making the model yourself, you have the option to take a 3D scan of the hand. To do this you must:
 
@@ -35,7 +35,7 @@ Tests have been done with the Kinect V1 and an Inmoov robotic hand found that th
 
 Setup for taking the 3D scan can be troublesome and finicky. Workarounds for lower quality 3D scans are being investigated (see Design Choices).
 
-### Training
+## Training
 
 (In development)
 
@@ -51,15 +51,15 @@ To generate these descriptor files, the training software makes a icosahedron (a
 
 The path to this build folder must be passed to the ROS package that preforms the detection of the hand on launch. 
 
-### Using the ROS package.
+## Using the ROS package.
 
 (Placeholder, in progress)
 
-### Design Choices
+## Design Choices
 
 Please see source [1] for the general theory. 
 
-## 3D Object Detection using global or local descriptors. 
+### 3D Object Detection using global or local descriptors. 
 Currently we are still investigating using [local](http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_4:_3D_object_recognition_(descriptors)#Local_descriptors) or [global](http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_4:_3D_object_recognition_(descriptors)#Global_descriptors) descriptors for object detection. There are advantages and disadvantages for each. Here is what we assume about the situation of tracking a robot hand during pick and place operation. 
 
 * The point cloud cluster representing the arm in the scene may be partial / missing points that are in the 3D scan of the hand. 
