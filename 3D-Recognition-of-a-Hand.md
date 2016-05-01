@@ -60,9 +60,20 @@ The path to this build folder must be passed to the ROS package that preforms th
 
 Please see source [1] for the general theory. 
 
-Choosing   
+## 3D Object Detection using global or local descriptors. 
+Currently we are still investigating using [local](http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_4:_3D_object_recognition_(descriptors)#Local_descriptors) or [global](http://robotica.unileon.es/mediawiki/index.php/PCL/OpenNI_tutorial_4:_3D_object_recognition_(descriptors)#Global_descriptors) descriptors for object detection. There are advantages and disadvantages for each. Here is what we assume about the situation of tracking a robot hand during pick and place operation. 
+
+* The point cloud cluster representing the arm in the scene may be partial / missing points that are in the 3D scan of the hand. 
+* The scan of the hand may contain errors or missing data.
+
+Therefore, we need to choose a descriptor that is optimized for handling missing or additional data in the point cloud cluster and can preform in realtime.
+
+Local descriptors look promising because they focus on single points, and therefore will work well with occlusions (partial / missing points) and completely ignore additional points. However, many local descriptors like PFH or FPFH require normals to be calculated for the entire scene.   
+
+Choosing CVFH as the descriptor was 
 
 Sources:
+
 [1] [PhD-3D-Object-Tracking](http://robotica.unileon.es/mediawiki/index.php/PhD-3D-Object-Tracking)
 
 [2] [CAD-model recognition and 6DOF pose estimation using 3D cues](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6130296&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6130296)
