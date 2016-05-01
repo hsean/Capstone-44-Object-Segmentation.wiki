@@ -44,7 +44,7 @@ Now that you have the 3D scan of the hand in a PLY file, you need to preform som
 
 To do this, first convert the .ply file to a .pcd file using the following command (Requires PCL)
 
-'pcl_mesh2pcd <input.ply> <output.pcd>'
+`pcl_mesh2pcd <input.ply> <output.pcd>`
 
 build and run the 3D object training software provided (still in development) with the path to the 3D Object File. The resulting descriptor files will be put into a folder inside the build directory. 
 
