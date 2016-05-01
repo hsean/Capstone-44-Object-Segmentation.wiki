@@ -34,7 +34,21 @@ Not recommended software:
 
 Tests have been done with the Kinect V1 and an Inmoov robotic hand found that the resolution was insufficient to capture a decent model of the hand. The Intel Realsense R200 worked well. 
 
+Setup for taking the 3D scan can be troublesome and finicky. Workarounds for lower quality 3D scans are being investigated (see Theory and Considerations).
 
 ### Training
+
+(In development)
+
+Now that you have the 3D scan of the hand in a PLY file, you need to preform some prepossessing so that the 3D Object Detection ROS package can preform in realtime. 
+
+To do this, first convert the .ply file to a .pcd file using the following command (Requires PCL)
+
+'pcl_mesh2pcd <input.ply> <output.pcd>'
+
+build and run the 3D object training software provided (still in development) with the path to the 3D Object File. The resulting descriptor files will be put into a folder inside the build directory. 
+
+To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the 3D 
+
 
  
