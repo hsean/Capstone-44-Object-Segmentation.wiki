@@ -46,9 +46,10 @@ To do this, first convert the .ply file to a .pcd file using the following comma
 
 `pcl_mesh2pcd <input.ply> <output.pcd>`
 
-build and run the 3D object training software provided (still in development) with the path to the 3D Object File. The resulting descriptor files will be put into a folder inside the build directory. 
+Then build and run the 3D object training software provided (still in development) with the path to the 3D scan hand .pcd File. The resulting descriptor files will be put into a folder inside the build directory. 
 
-To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the 3D 
+To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the hand from each vertex of the sphere. For each view, a Clustered Viewpoint Feature Histogram  CVFH and Camera  
 
+Sources:
 
  
