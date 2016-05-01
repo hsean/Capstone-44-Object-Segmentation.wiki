@@ -34,7 +34,7 @@ Not recommended software:
 
 Tests have been done with the Kinect V1 and an Inmoov robotic hand found that the resolution was insufficient to capture a decent model of the hand. The Intel Realsense R200 worked well. 
 
-Setup for taking the 3D scan can be troublesome and finicky. Workarounds for lower quality 3D scans are being investigated (see Theory and Considerations).
+Setup for taking the 3D scan can be troublesome and finicky. Workarounds for lower quality 3D scans are being investigated (see Design Choices).
 
 ### Training
 
@@ -48,8 +48,26 @@ To do this, first convert the .ply file to a .pcd file using the following comma
 
 Then build and run the 3D object training software provided (still in development) with the path to the 3D scan hand .pcd File. The resulting descriptor files will be put into a folder inside the build directory. 
 
-To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the hand from each vertex of the sphere. For each view, a Clustered Viewpoint Feature Histogram  CVFH and Camera  
+To generate these descriptor files, the training software makes a icosahedron (a sphere made of triangles) and generates a view of the hand from each vertex of the sphere. For 42 different views, a [Clustered Viewpoint Feature Histogram (CVFH) and Camera Roll Histogram  (CRH)](http://pointclouds.org/news/2011/08/04/cvfh/) are generated and saved to a folder inside of the program's build folder.
+
+The path to this build folder must be passed to the ROS package that preforms the detection of the hand on launch. 
+
+### Using the ROS package.
+
+(Placeholder, in progress)
+
+### Design Choices
+
+Please see source [1] for the general theory. 
+
+Choosing   
 
 Sources:
+[1] [PhD-3D-Object-Tracking](http://robotica.unileon.es/mediawiki/index.php/PhD-3D-Object-Tracking)
+
+[2] [CAD-model recognition and 6DOF pose estimation using 3D cues](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6130296&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6130296)
+
+[3] [Three-Dimensional Object Recognition and 6 DoF Pose Estimation](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwipnd-GpbjMAhULxmMKHfGyDVwQFggiMAA&url=http%3A%2F%2Frobotics.usc.edu%2F~potthast%2F06299166.pdf&usg=AFQjCNEs0SnetDIGhBfkQH2A60tzhylbww&sig2=3CjS3XV8JpwPF2aPMsamrA)
+
 
  
