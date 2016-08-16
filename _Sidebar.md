@@ -1,4 +1,5 @@
 [**HOME**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki)
+[**3D Hand Recognition**](https://github.com/hsean/Capstone-44-Object-Segmentation/wiki/3D-Recognition-of-a-Hand) 
 
 [**TASKLIST**](https://github.com/hsean/Capstone-44-Object-Segmentation/blob/master/Documents/tasklist.txt)  
 **GUIDES** 
